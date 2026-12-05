@@ -7,11 +7,11 @@ class Engine(ABC):
 
     @abstractmethod
     def start(self) -> str:
-        pass
+        ...
 
     @abstractmethod
     def fuel_type(self) -> str:
-        pass
+        ...
 
 # Электрический
 class ElectricEngine(Engine):
@@ -58,14 +58,14 @@ class Vehicle(ABC):
 
     @abstractmethod
     def _create_default_engine(self) -> Engine:
-        pass
+        ...
 
     def replace_engine(self, new_engine: Engine) -> None:
         self._engine = new_engine
 
     @abstractmethod
     def describe(self) -> str:
-        pass
+        ...
 
 
 # Земля
@@ -138,31 +138,30 @@ class Fleet:
 
 # Демо
 
-if __name__ == "__main__":
-    # 1. Машина с двигателем по умолчанию
-    tesla = Car(model="Tesla Roadster")
+# 1. Машина с двигателем по умолчанию
+tesla = Car(model="Tesla Roadster")
 
-    # 2. Транспорт с двигателем
-    custom_diesel = DieselEngine()
-    patrol_ship = Ship(model="Titanic", engine=custom_diesel)
+# 2. Транспорт с двигателем
+custom_diesel = DieselEngine()
+patrol_ship = Ship(model="Titanic", engine=custom_diesel)
 
-    hybrid_jet = Plane(model="Boeing", engine=HybridEngine())
+hybrid_jet = Plane(model="Boeing", engine=HybridEngine())
 
-    # 3. Создание флота
-    my_fleet = Fleet()
-    my_fleet.add(tesla)
-    my_fleet.add(patrol_ship)
-    my_fleet.add(hybrid_jet)
+# 3. Создание флота
+my_fleet = Fleet()
+my_fleet.add(tesla)
+my_fleet.add(patrol_ship)
+my_fleet.add(hybrid_jet)
 
-    print("=== Состав флота до модернизации ===")
-    my_fleet.print_all()
+print("=== Состав флота до модернизации ===")
+my_fleet.print_all()
 
-    # 4. Замена двигателя у машины
-    print("\n=== Замена двигателя у Боинга на дизельный ===")
-    hybrid_jet.replace_engine(DieselEngine())
-    my_fleet.print_all()
+# 4. Замена двигателя у машины
+print("\n=== Замена двигателя у Боинга на дизельный ===")
+hybrid_jet.replace_engine(DieselEngine())
+my_fleet.print_all()
 
-    # 5. Проверка независимости жизненного цикла при агрегации
-    del my_fleet
-    print("\n=== Флот расформирован, но транспорт продолжает существовать ===")
-    print(patrol_ship.describe())
+# 5. Проверка независимости жизненного цикла при агрегации
+del my_fleet
+print("\n=== Флот расформирован, но транспорт продолжает существовать ===")
+print(patrol_ship.describe())
