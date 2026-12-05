@@ -69,15 +69,15 @@ class Vehicle(ABC):
 
 
 # Земля
-class GroundVehicle(Vehicle):
+class GroundVehicle(Vehicle, ABC):
     __slots__ = ()
 
 # Вода
-class WaterVehicle(Vehicle):
+class WaterVehicle(Vehicle, ABC):
     __slots__ = ()
 
 # Воздух
-class AirVehicle(Vehicle):
+class AirVehicle(Vehicle, ABC):
     __slots__ = ()
 
 
